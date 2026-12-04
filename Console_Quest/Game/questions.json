@@ -1,0 +1,46 @@
+{
+  "1": [
+    {"text": "Which console sold more units?", "options": ["Coleco Telstar", "Magnavox Odyssey"], "answer": 0, "explaination": "Coleco Telstar: 1 million vs Magnavox Odyssey: 0.35 million."},
+    {"text": "Which console cost more at launch?", "options": ["Coleco Telstar", "Magnavox Odyssey"], "answer": 1, "explaination": "Magnavox Odyssey: $100 vs Coleco Telstar: $50."}
+  ],
+  "2": [
+    {"text": "Which console sold more units?", "options": ["Atari 2600", "Atari 5200"], "answer": 0, "explaination": "Atari 2600: 30 million vs Atari 5200: 1 million."},
+    {"text": "Which console cost more at launch?", "options": ["ColecoVision", "Intellivision"], "answer": 1, "explaination": "Intellivision: $299 vs ColecoVision: $175."},
+    {"text": "Which console had the faster CPU?", "options": ["ColecoVision", "Intellivision"], "answer": 0, "explaination": "ColecoVision: 3.58 MHz vs Intellivision: 0.9 MHz."}
+  ],
+  "3": [
+    {"text": "Which console sold more units?", "options": ["NES / Famicom", "Atari 7800"], "answer": 0, "explaination": "NES / Famicom: 61.91 million vs Atari 7800: 3.77 million."},
+    {"text": "Which console cost more at launch?", "options": ["Atari 7800", "Sega Master System"], "answer": 1, "explaination": "Sega Master System: $200 vs Atari 7800: $140."},
+    {"text": "Which console had the faster CPU?", "options": ["Sega Master System", "NES / Famicom"], "answer": 0, "explaination": "Sega Master System: 3.58 MHz vs NES / Famicom: 1.79 MHz."}
+  ],
+  "4": [
+    {"text": "Which console sold more units?", "options": ["Game Boy (incl. Color)", "TurboGrafx-16 / PC Engine"], "answer": 0, "explaination": "Game Boy (incl. Color): 118.69 million vs TurboGrafx-16 / PC Engine: 10 million."},
+    {"text": "Which console cost more at launch?", "options": ["Game Boy (incl. Color)", "TurboGrafx-16 / PC Engine"], "answer": 1, "explaination": "TurboGrafx-16 / PC Engine: $199.99 vs Game Boy (incl. Color): $89.95."},
+    {"text": "Which console had the faster CPU?", "options": ["Sega Genesis / Mega Drive", "Sega Game Gear"], "answer": 0, "explaination": "Sega Genesis / Mega Drive: 7.6 MHz vs Sega Game Gear: 3.5 MHz."}
+  ],
+  "5": [
+    {"text": "Which console sold more units?", "options": ["PlayStation", "Sega Saturn"], "answer": 0, "explaination": "PlayStation: 102.49 million vs Sega Saturn: 9.62 million."},
+    {"text": "Which console cost more at launch?", "options": ["Nintendo 64", "Sega Saturn"], "answer": 1, "explaination": "Sega Saturn: $399 vs Nintendo 64: $199."},
+    {"text": "Which console had the faster CPU?", "options": ["Nintendo 64", "Sega Saturn"], "answer": 0, "explaination": "Nintendo 64: 93.75 MHz vs Sega Saturn: 28.6 MHz."}
+  ],
+  "6": [
+    {"text": "Which console sold more units?", "options": ["PlayStation 2", "Dreamcast"], "answer": 0, "explaination": "PlayStation 2: 160 million vs Dreamcast: 9.13 million."},
+    {"text": "Which console cost more at launch?", "options": ["Game Boy Advance", "PlayStation 2"], "answer": 1, "explaination": "PlayStation 2: $299 vs Game Boy Advance: $99.99."},
+    {"text": "Which console had the faster CPU?", "options": ["Xbox", "Game Boy Advance"], "answer": 0, "explaination": "Xbox: 733 MHz vs Game Boy Advance: 16.8 MHz."}
+  ],
+  "7": [
+    {"text": "Which console sold more units?", "options": ["Nintendo DS", "PSP"], "answer": 0, "explaination": "Nintendo DS: 154 million vs PSP: 80 million."},
+    {"text": "Which console cost more at launch?", "options": ["Nintendo DS", "PlayStation 3"], "answer": 1, "explaination": "PlayStation 3: $499 vs Nintendo DS: $149.99."},
+    {"text": "Which console had the faster CPU?", "options": ["Xbox 360", "Nintendo DS"], "answer": 0, "explaination": "Xbox 360: 3200 MHz vs Nintendo DS: 67 MHz."}
+  ],
+  "8": [
+    {"text": "Which console sold more units?", "options": ["Nintendo Switch", "Wii U"], "answer": 0, "explaination": "Nintendo Switch: 157.2 million vs Wii U: 13.56 million."},
+    {"text": "Which console cost more at launch?", "options": ["Nintendo 3DS", "Xbox One"], "answer": 1, "explaination": "Xbox One: $499 vs Nintendo 3DS: $249.99."},
+    {"text": "Which console had the faster CPU?", "options": ["Xbox One", "Nintendo 3DS"], "answer": 0, "explaination": "Xbox One: 1750 MHz vs Nintendo 3DS: 268 MHz."}
+  ],
+  "9": [
+    {"text": "Which console sold more units?", "options": ["PlayStation 5", "Nintendo Switch 2"], "answer": 0, "explaination": "PlayStation 5: 100 million vs Nintendo Switch 2: 26.35 million."},
+    {"text": "Which console cost more at launch?", "options": ["Nintendo Switch 2", "PlayStation 5"], "answer": 1, "explaination": "PlayStation 5: $499 vs Nintendo Switch 2: $449.99."},
+    {"text": "Which console had the faster CPU?", "options": ["Xbox Series X|S", "Nintendo Switch 2"], "answer": 0, "explaination": "Xbox Series X|S: 3800 MHz vs Nintendo Switch 2: 1101 MHz."}
+  ]
+}

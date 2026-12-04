@@ -1,0 +1,230 @@
+<!-- Page setup -->
+<!DOCTYPE html> 
+<html lang="en">
+    <head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--mobile friendly-->
+        <title>How Gaming Consoles Changed From 1972-2025</title>
+        <style>
+            /* CSS Styles */
+            body{ margin: 0; background-color: #1c1e2c; font-family: system-ui, sans-serif; color: #abb5e9; 
+                font-size: 15px; line-height: 1.5; }
+            main{ max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+            h1{ font-size: 26px; margin-bottom: 4px; }
+            .pgintro{  margin-bottom: 24px; color: #b4b8c8; }
+            .panel{background: #181f3d; border: 1px solid #2c3e6f; border-radius: 10px; 
+                  padding : 18px 20px; margin-bottom: 20px; }
+
+            h2 {font-size: 17px; margin:0;}
+            .subtitle{ font-size: 13px; color: #b4b8c8; margin: 4px 0 10px; }
+            .controls{ display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+                        font-size: 13px; color: #b4b8c8; margin-bottom: 8px; }
+            select, button{ background: #1c1f2b; color: #eceef5; border: 1px solid #2b2f3f;
+                         border-radius: 6px; padding: 4px 8px; font: inherit; cursor: pointer; }
+            
+            button.active {  border-color: #f5c542; }
+            .legend{ display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px;
+                    color: #b4b8c8; margin-bottom: 6px; }
+            .legend span{ display: inline-flex; align-items: center; gap: 6px; }
+            /* Charts */
+            svg {display: block; width: 100%; height: auto;}
+            .axis text { font-size: 12px; fill: #7d8296; }
+            .axis path, .axis line { stroke: #2b2f3f; }
+            .grid line { stroke: #2b2f3f; stroke-opacity: 0.5;}
+            .grid path {display: none;}
+            .axis-label { font-size: 13px; fill: #b4b8c8; }
+            .notes {color: #b4b8c8; font-size: 13px; margin: 6px 0 0;}
+        /* Tooltip Setup */
+            #tooltip { position: fixed; pointer-events: none; background: #090a0f; opacity: 0; 
+                        border: 1px solid #2b2f3f; border-radius: 8px; padding: 8px 10px; font-size: 13px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3); max-width: 260px; z-index: 10; }
+        /* Game Styles */ 
+        /* Loading Screen , hide pages until the player hits start  */
+        .hidden { display: none !important; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+        .gold { color: #f5c542; }
+        .big-btn { background: #f5c542; color: #1a1405; border: none; font-weight: 700; padding: 12px 22px; font-size: 16px; }
+        .big-btn:disabled { background: #1c1f2b; color: #7d8296; }
+
+        /* HUD Bar and styles, Xp bar */
+        #hud { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+       padding: 10px 24px; background: #090a0f; border-bottom: 1px solid #2b2f3f; font-size: 14px; }
+        #hud .title { font-weight: 800; letter-spacing: 2px; color: #f5c542; }
+        .xp-bar { width: 180px; height: 10px; background: #1c1f2b; border-radius: 5px; overflow: hidden; }
+        #xp-fill { height: 100%; width: 0; background: #f5c542; transition: width .4s; }
+        #xp-text { font-size: 12px; color: #b4b8c8; }
+        #hud .push-right { margin-left: auto; display: flex; gap: 8px; }
+
+        /* Game Title screen */
+        #screen-title { text-align: center; padding-top: 10vh; }
+        #screen-title h1 { font-size: 56px; letter-spacing: 6px; color: #f5c542; margin: 0 0 16px; }
+        #screen-title p { color: #979fc0; max-width: 560px; margin: 0 auto 24px; }
+
+        /* Game Console Era Map */ 
+        #era-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .era-btn { text-align: left; padding: 12px; }
+        .era-btn b { display: block; }
+        .era-btn small { color: #b4b8c8; }
+
+        /* Game Era Screens */ 
+        .era-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+        .era-header h2 { font-size: 24px; }
+        .era-layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+        @media (max-width: 900px) { .era-layout { grid-template-columns: 1fr; } }
+        .card { display: block; width: 100%; text-align: left; margin-bottom: 10px; padding: 12px; border-style: dashed; }
+        .card.collected { border-style: solid; border-left-width: 6px; cursor: default; }
+        .card small { display: block; color: #b4b8c8; }
+        .q-option { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; font-weight: 600; }
+        .q-option.right { border-color: #3fbf7f; background: #173226; }
+        .q-option.wrong { border-color: #e66767; background: #3a1b1d; }
+        .stars { font-size: 28px; color: #f5c542; letter-spacing: 4px; }
+
+        /* Game pop-up messages and notifications */
+        #toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 40; }
+        .toast { background: #090a0f; border: 1px solid #f5c542; border-radius: 8px; padding: 10px 14px; font-size: 14px;
+         animation: toast 2.6s forwards; }
+        .toast.big { font-size: 18px; font-weight: 700; color: #f5c542; }
+        @keyframes toast { 0% { opacity: 0; transform: translateY(10px); } 10%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+        /* React pop-up animations (game-effects.js) */
+        /* Pop-up layer covers the screen but lets clicks pass through */
+        .fx-layer { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 50; }
+        /* Collected console card */
+        .fx-card { background: #181f3d; border: 3px solid; border-radius: 16px; padding: 22px 40px; text-align: center; min-width: 280px;
+                   animation: fx-pop 1.6s ease forwards; }
+        .fx-card h2 { font-size: 28px; color: #eceef5; margin: 4px 0 2px; }
+        .fx-card p { margin: 0; color: #b4b8c8; }
+        .fx-card svg.fx-shape { display: block; width: 60px; height: 60px; margin: 8px auto 0; }
+        .fx-label { font-size: 12px; letter-spacing: 3px; color: #f5c542; }
+        .fx-xp { margin-top: 10px; font-size: 24px; font-weight: 800; color: #f5c542; }
+        /* Level up message and star burst */
+        .fx-level { position: relative; text-align: center; font-size: 56px; font-weight: 900; letter-spacing: 4px; color: #f5c542;
+                    text-shadow: 0 0 28px #f5c542; animation: fx-pop 2.2s ease forwards;
+                    background: rgba(9, 10, 15, 0.85); border-radius: 20px; padding: 18px 44px; }
+        .fx-level small { display: block; font-size: 22px; letter-spacing: 2px; color: #eceef5; text-shadow: none; }
+        .fx-stars { position: absolute; left: 50%; top: 50%; }
+        .fx-ray { position: absolute; left: 0; top: 0; }
+        .fx-star { position: absolute; left: -10px; top: -14px; font-size: 24px; animation: fx-burst 1s ease-out both; }
+        /* Pop in, hold, then float up and fade out */
+        @keyframes fx-pop { 0% { opacity: 0; transform: scale(0.4) rotate(-8deg); } 15% { opacity: 1; transform: scale(1.08) rotate(0deg); }
+                            25%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-40px) scale(0.9); } }
+        @keyframes fx-burst { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 1; } 100% { translate: 0 -130px; opacity: 0; } }
+        @keyframes fx-fade { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+        /* Simple fade for players who turned off motion in their settings */
+        @media (prefers-reduced-motion: reduce) { .fx-card, .fx-level { animation-name: fx-fade; } .fx-star { display: none; } }
+        </style>
+    </head>
+
+<!-- Page Content--> 
+<body> 
+<!-- HUD: Game Launch Screen -->
+<header id="hud" class="hidden">
+  <span class="title"> SUPER CONSOLE QUEST</span>
+  <span>Level <b id="hud-level">1</b></span>
+  <span><div class="xp-bar"><div id="xp-fill"></div></div><span id="xp-text">0 / 50 XP</span></span>
+  <span class="gold">● <b id="hud-tokens">0</b> tokens</span>
+  <span>Collected <b id="hud-collected">0/36</b></span>
+  <span class="push-right">
+    <button id="btn-map">World map</button>
+    <button id="btn-reset">Reset</button>
+  </span>
+</header>
+<!-- Game Screens -->
+ <main>
+  <!-- Title screen-->
+  <section id="screen-title" class="screen active">
+    <h1> SUPER CONSOLE QUEST</h1>
+    <p>Travel through 9 generations of game consoles, from the Magnavox Odyssey to the Switch 2</p>
+    <button id="btn-start" class="big-btn">PRESS START</button>
+    <p style="margin-top: 18px;"><button id="btn-skip">Skip the game and show all the data instead</button></p>
+  </section>
+
+  <!-- world map -->
+  <section id="screen-map" class="screen">
+    <div class="panel">
+      <h2>World map: choose a console era</h2>
+      <p class="subtitle">Clear an era's challenge to unlock the next one.</p>
+      <div id="era-buttons"></div>
+      <p id="map-done" class="hidden"><button id="btn-results" class="big-btn">See your results</button></p>
+    </div>
+    <section class="panel">
+      <h2>Timeline: See each console you've collected</h2>
+      <div class="legend" id="legend-timeline"></div>
+      <div id="Timeline-Chart"></div>
+    </section>
+  </section>
+
+  <!--  console eras -->
+  <section id="screen-era" class="screen">
+    <div class="era-header">
+      <div>
+        <div class="gold" id="era-eyebrow">ERA 1</div>
+        <h2 id="era-title">Title</h2>
+        <p class="subtitle" id="era-blurb"></p>
+      </div>
+      <button id="btn-challenge" class="big-btn">Take the challenge!</button>
+    </div>
+    <div class="era-layout">
+      <aside>
+        <div id="cards"></div>
+        <div id="challenge" class="panel hidden"></div>
+      </aside>
+      <div>
+        <!--chart panels -->
+        <section class="panel">
+          <h2 id="performance-title">Performance: CPU speed by release year</h2>
+          <p class="subtitle">Your collected consoles from this era and earlier. The dashed line is the growth trend. Click a company in the legend to show only its consoles.</p>
+          <div class="controls">
+            <label>Measure
+              <select id="Metrics">
+                <option value="CPU">Clock speed (MHz)</option>
+                <option value="RAM">RAM (MB)</option>
+                <option value="Media">Game media capacity (MB)</option>
+              </select>
+            </label>
+            <button id="btn-log" class="active">Log scale</button>
+            <button id="btn-linear">Linear scale</button>
+          </div>
+          <div class="legend" id="legend-performance"></div>
+          <div id="Performance-Chart"></div>
+          <p class="notes" id="performance-notes"></p>
+        </section>
+        <section class="panel">
+          <h2>Price: launch price vs. the same price in 2025 dollars</h2>
+          <p class="subtitle">Hollow dot = price at launch. Filled dot = adjusted for inflation.</p>
+          <div id="chart-price"></div>
+        </section>
+        <section class="panel">
+          <h2>Popularity: units sold per generation, by company</h2>
+          <p class="subtitle">Lifetime units sold (millions) of the consoles you've collected.</p>
+          <div class="legend" id="legend-share"></div>
+          <div id="chart-share"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- results screen  -->
+  <section id="screen-end" class="screen">
+    <div class="panel" id="end-panel"></div>
+  </section>
+</main>
+
+ <!--  the hover box -->
+<div id="tooltip"></div>  
+   <!-- toast pop-up messages -->
+<div id="toasts"></div> 
+
+<!-- Load D3.js and the charts.js script -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<!-- Load React for the animated pop-ups -->
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="charts.js"></script>
+<script src="game.js"></script>
+<!-- React pop-ups: load after game.js -->
+<script src="game-effects.js"></script> 
+</body>
+</html>
