@@ -65,18 +65,18 @@ d3.csv("console_data.csv").then(rows => {
     };
   });
 
- // console.log(consoles);  
+  console.log(consoles);  
 
 
   // Draw everything
   // Block charts from being redraw in-game 
-//  draw_legend("#legend-timeline");
-//  draw_legend("#legend-performance");
-//  draw_legend("#legend-share");
-//  draw_timeline(consoles);
-//  setup_perf_chart(consoles);
-//  draw_price(consoles);
-// draw_popular(consoles);
+ draw_legend("#legend-timeline");
+ draw_legend("#legend-performance");
+ draw_legend("#legend-share");
+ draw_timeline(consoles);
+ setup_perf_chart(consoles);
+ draw_price(consoles);
+ draw_popular(consoles);
 
 // Start Game 
 start_game(consoles);
