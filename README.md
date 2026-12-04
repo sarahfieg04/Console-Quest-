@@ -1,4 +1,4 @@
-# Console-Quest-
+
 # Console Quest: 50 Years of Game Consoles
 
 Console Quest is a web game that tells the story of video game consoles from 1972 to 2025. Players travel through nine console eras, collect the consoles from each one, and watch four D3 charts fill in as they go. To unlock the next era, players answer questions using what the charts show.
